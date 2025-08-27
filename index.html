@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Vida Marinha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="flex flex-col items-center justify-center py-12 px-4">
+    <script>
+        alert("Olá! Vamos pedir seu nome.");
+        let n = prompt("Digite seu nome: ");
+        alert("Prazer em conhecer você, " + n + "!");
+    </script>
+    <!-- Criaturas marinhas animadas com efeito flutuante -->
+    <div class="marine-life" style="top: 10%; left: 5%; animation: float 6s ease-in-out infinite;">🐠</div>
+    <div class="marine-life" style="top: 30%; right: 8%; animation: float 8s ease-in-out infinite 1s;">🐬</div>
+    <div class="marine-life" style="bottom: 25%; left: 15%; animation: float 7s ease-in-out infinite 0.5s;">🐙</div>
+    <div class="marine-life" style="bottom: 15%; right: 10%; animation: float 5s ease-in-out infinite 1.5s;">🦀</div>
+    
+    <div class="max-w-3xl w-full text-center mb-8">
+        <h1 class="text-4xl font-bold text-[#006994] mb-2">Quiz Vida Marinha</h1>
+        <p class="text-lg text-[#0077b6]">Teste seus conhecimentos sobre o incrível mundo subaquático</p>
+    </div>
+    
+    <div id="quiz-container" class="w-full max-w-2xl">
+        <div id="start-screen" class="bg-white rounded-xl shadow-lg p-8 text-center">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2336ccea-8cd6-40a3-8d7a-005be3291679.png" alt="Recife de coral colorido com peixes tropicais nadando entre os corais em águas cristalinas" class="w-full h-auto rounded-lg mb-6">
+            <h2 class="text-2xl font-bold text-[#006994] mb-4">Bem-vindo ao Quiz Vida Marinha!</h2>
+            <p class="text-gray-700 mb-6">Este quiz contém 10 perguntas sobre a vida nos oceanos. Você terá 30 segundos por pergunta. Boa sorte!</p>
+            <button id="start-btn" class="bg-[#0077b6] hover:bg-[#005b8a] text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                Começar Quiz
+            </button>
+        </div>
+        
+        <div id="quiz-screen" class="hidden bg-white rounded-xl shadow-lg p-6">
+            <div class="flex justify-between items-center mb-6">
+                <div class="text-lg font-semibold text-[#0077b6]">
+                    Pergunta <span id="question-counter">1</span>/10
+                </div>
+                <div class="text-lg font-semibold text-[#0077b6]">
+                    Pontos: <span id="score">0</span>
+                </div>
+                <div id="timer" class="bg-[#0077b6] text-white px-3 py-1 rounded-full text-sm font-medium">
+                    30s
+                </div>
+            </div>
+            
+            <div id="question" class="text-xl font-semibold text-gray-800 mb-6"></div>
+            
+            <div id="options" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"></div>
+            
+            <div id="feedback" class="hidden text-center py-4 px-6 rounded-lg mb-4 font-medium"></div>
+            
+            <button id="next-btn" class="hidden bg-[#0077b6] hover:bg-[#005b8a] text-white font-bold py-2 px-6 rounded-full w-full transition duration-300">
+                Próxima Pergunta
+            </button>
+        </div>
+        
+        <div id="result-screen" class="hidden bg-white rounded-xl shadow-lg p-8 text-center">
+            <h2 class="text-2xl font-bold text-[#006994] mb-4">Quiz Concluído!</h2>
+            <div class="text-5xl font-bold mb-6">
+                <span id="final-score">0</span>/10
+            </div>
+            <div class="text-lg text-gray-700 mb-8" id="result-message"></div>
+            <img id="result-image" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/76e52a13-359f-4599-b0e6-58a8151736c5.png" alt="Oceano aberto com água cristalina e diversidade de vida marinha" class="w-full max-w-md mx-auto h-auto rounded-lg mb-6">
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button id="restart-btn" class="bg-[#0077b6] hover:bg-[#005b8a] text-white font-bold py-2 px-6 rounded-full transition duration-300">
+                    Jogar Novamente
+                </button>
+                <button id="share-btn" class="bg-[#48cae4] hover:bg-[#00b4d8] text-white font-bold py-2 px-6 rounded-full transition duration-300">
+                    Compartilhar
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contêiner de animação de ondas - usa animações CSS para simular ondas do oceano -->
+    <div class="wave" role="presentation"></div>
+    <script src="script.js"></script>
+</body>
+</html>
